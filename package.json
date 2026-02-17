@@ -1,0 +1,14 @@
+{
+  "name": "jarvis-local-server",
+  "version": "7.0.0",
+  "description": "J.A.R.V.I.S Local System Control Server",
+  "main": "jarvis-server.js",
+  "scripts": {
+    "start": "node jarvis-server.js"
+  },
+  "dependencies": {
+    "ws": "^8.14.2"
+  },
+  "author": "Stark Industries",
+  "license": "MIT"
+}

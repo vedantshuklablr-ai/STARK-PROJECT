@@ -167,6 +167,7 @@ class AssistantState:
     dry_run: bool = False
     desktop_pending: Any = None
     desktop_question: Any = None
+    awaiting_speech: bool = False
     event_sink: Optional[Callable[[str], None]] = None
 
 
@@ -1329,6 +1330,17 @@ def handle_command(
     os_name: Optional[OSName] = None,
 ) -> str:
     """Handle a spoken command using explicit state and return the reply to speak."""
+    if state.awaiting_speech:
+        state.awaiting_speech = False
+        if text.strip().lower() == "cancel":
+            return "Cancelled."
+        return text.strip() or "What should I say?"
+    speech = re.fullmatch(r"(?:(?:hey|ok|okay)\s+)?(?:jarvis[ ,]+)?(?:speak|say)(?:\s+(.+))?", text.strip(), re.I)
+    if speech:
+        if speech.group(1):
+            return speech.group(1)
+        state.awaiting_speech = True
+        return "What should I say?"
     from desktop_control import execute
     desktop_reply = execute(text, state)
     if desktop_reply is not None:

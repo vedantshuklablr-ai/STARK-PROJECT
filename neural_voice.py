@@ -3,12 +3,18 @@ import base64
 import io
 import json
 import os
+import time
 import urllib.request
 import wave
 from pathlib import Path
 
+_retry_after = 0.0
+
 
 def speak(text: str) -> bool:
+    global _retry_after
+    if time.monotonic() < _retry_after:
+        return False
     if os.name != "nt" or os.environ.get("JARVIS_LOCAL_VOICE") == "1":
         return False
     key = os.environ.get("GEMINI_API_KEY", "").strip()
@@ -34,7 +40,8 @@ def speak(text: str) -> bool:
     )
     try:
         import winsound
-        with urllib.request.urlopen(request, timeout=30) as response:
+        print("[VOICE] Generating Gemini speech...", flush=True)
+        with urllib.request.urlopen(request, timeout=8) as response:
             data = json.load(response)
         inline = data["candidates"][0]["content"]["parts"][0]["inlineData"]
         audio = base64.b64decode(inline["data"], validate=True)
@@ -49,5 +56,6 @@ def speak(text: str) -> bool:
         winsound.PlaySound(audio, winsound.SND_MEMORY)
         return True
     except (OSError, ValueError, KeyError, IndexError, TypeError):
+        _retry_after = time.monotonic() + 300
         print("[WARN] Gemini speech unavailable; using local Windows voice.")
         return False

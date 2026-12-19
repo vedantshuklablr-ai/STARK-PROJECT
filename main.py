@@ -9,7 +9,7 @@ from typing import Optional
 
 from actions import detect_os, normalize_text, strip_wake_words
 from engine import JarvisEngine
-from voice_io import MicrophoneUnavailableError, VoiceIO, list_microphones
+from voice_io import MicrophoneUnavailableError, VoiceIO, list_input_microphones
 
 BANNER: str = (
     "========================================\n"
@@ -82,11 +82,11 @@ def main(argv: Optional[list[str]] = None) -> int:
 
     if args.list_mics:
         try:
-            mics = list_microphones()
+            mics = list_input_microphones()
         except MicrophoneUnavailableError as exc:
             print(f"[ERROR] {exc}")
             return 1
-        for idx, name in enumerate(mics):
+        for idx, name in mics:
             print(f"{idx}: {name}")
         return 0
 
@@ -99,8 +99,8 @@ def main(argv: Optional[list[str]] = None) -> int:
             io.calibrate()
         except MicrophoneUnavailableError as exc:
             print(f"[ERROR] {exc}")
-            print("[ERROR] Run with --list-mics to inspect devices or --text for keyboard mode.")
-            return 1
+            print("[INFO] Switching to keyboard mode. Use --list-mics to inspect devices.")
+            args.text = True
 
     io.speak("JARVIS online")
 
@@ -119,7 +119,8 @@ def main(argv: Optional[list[str]] = None) -> int:
                 io.speak(reply)
             except MicrophoneUnavailableError as exc:
                 print(f"[ERROR] {exc}")
-                return 1
+                print("[INFO] Switching to keyboard mode.")
+                args.text = True
             except Exception:
                 traceback.print_exc()
                 io.speak("Something went wrong")

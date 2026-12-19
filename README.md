@@ -15,6 +15,10 @@ Windows desktop controls are platform specific. Voice recognition and Gemini req
 
 ## Setup on Windows
 
+For the easiest start, double-click `START-JARVIS.bat`. It creates the virtual
+environment and installs dependencies on first launch. Install Python 3.10–3.12
+first. To start keyboard mode, run `START-JARVIS.bat --text` in PowerShell.
+
 Install Python 3.10–3.12, then run in PowerShell from the project folder.
 
 ```powershell

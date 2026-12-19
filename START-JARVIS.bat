@@ -11,11 +11,16 @@ if not exist ".venv\Scripts\python.exe" (
     )
     if errorlevel 1 goto setup_failed
 )
-if not exist ".venv\.jarvis-ready" (
-    ".venv\Scripts\python.exe" -m pip install -r requirements.txt
+".venv\Scripts\python.exe" -c "import speech_recognition, pyaudio, pyttsx3, pyperclip" >nul 2>nul
+if not errorlevel 1 goto run_jarvis
+".venv\Scripts\python.exe" -m pip --version >nul 2>nul
+if errorlevel 1 (
+    ".venv\Scripts\python.exe" -m ensurepip --upgrade
     if errorlevel 1 goto setup_failed
-    type nul > ".venv\.jarvis-ready"
 )
+".venv\Scripts\python.exe" -m pip install -r requirements.txt
+if errorlevel 1 goto setup_failed
+:run_jarvis
 ".venv\Scripts\python.exe" main.py %*
 if errorlevel 1 pause
 exit /b

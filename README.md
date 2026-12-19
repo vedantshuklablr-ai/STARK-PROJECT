@@ -1,184 +1,81 @@
-# ╔══════════════════════════════════════╗
-# ║  J.A.R.V.I.S — Mark VII            ║
-# ║  Full System AI Assistant           ║
-# ╚══════════════════════════════════════╝
+# STARK Project · JARVIS
 
-## What's Included
+A Python desktop voice assistant for Windows with spoken commands, local actions, a web dashboard and optional Gemini knowledge and speech.
 
-```
-JARVIS-System/
-├── JARVIS-Ultimate.html     ← Main interface (open in browser)
-├── jarvis-server.js         ← Local system control server
-├── package.json             ← Node.js dependencies
-├── START-JARVIS.bat         ← Windows startup script
-├── start-jarvis.sh          ← Mac/Linux startup script
-└── README.md                ← This file
-```
+## Features
 
----
+- Open installed applications, websites, files and folders
+- Search Google and YouTube
+- Switch windows, control browser tabs and adjust volume
+- Create, copy, move, rename and delete files with confirmation for deletion and overwriting
+- Ask Gemini questions and hear replies
+- Use keyboard mode when a microphone is unavailable
 
-## 🚀 Quick Start
+Windows desktop controls are platform specific. Voice recognition and Gemini require internet access.
 
-### Step 1 — Install Node.js
-Download from: https://nodejs.org (LTS version recommended)
+## Setup on Windows
 
-### Step 2 — Start the Server
+Install Python 3.10–3.12, then run in PowerShell from the project folder.
 
-**Windows:**
-Double-click `START-JARVIS.bat`
-
-**Mac / Linux:**
-```bash
-chmod +x start-jarvis.sh
-./start-jarvis.sh
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-**Manual:**
-```bash
-npm install
-node jarvis-server.js
+For Gemini, create an API key in [Google AI Studio](https://aistudio.google.com/apikey) and set it for your terminal session.
+
+```powershell
+$env:GEMINI_API_KEY = "YOUR_KEY"
 ```
 
-### Step 3 — Open the Interface
-Open `JARVIS-Ultimate.html` in Google Chrome or Microsoft Edge.
+You can also put the key in a local `.gemini-key` file. It is ignored by Git. Do not commit credentials. Gemini speech sends replies to Google and uses API quota. Set `$env:JARVIS_LOCAL_VOICE = "1"` to use local speech.
 
-That's it! The interface will auto-connect to the local server.
+## Run
 
----
+```powershell
+.\.venv\Scripts\python.exe main.py
+```
 
-## 🎙️ Voice Commands
+Other modes
 
-JARVIS listens to natural language. Just say or type:
+```powershell
+.\.venv\Scripts\python.exe main.py --text
+.\.venv\Scripts\python.exe main.py --list-mics
+.\.venv\Scripts\python.exe main.py --speak-test
+.\.venv\Scripts\python.exe actions.py --check-apps
+.\.venv\Scripts\python.exe web_ui.py
+```
 
-### Launch Apps
-- "Open YouTube"
-- "Open Calculator"
-- "Launch Spotify"
-- "Open File Explorer"
-- "Open Notepad"
-- "Start Chrome"
-- "Open Downloads folder"
-- "Navigate to Documents"
+The dashboard defaults to http://127.0.0.1:5055. Press Ctrl+C to stop the terminal assistant.
 
-### System Controls
-- "Volume up" / "Volume down" / "Mute"
-- "Take a screenshot"
-- "Lock the computer"
-- "Sleep"
-- "System information"
-- "Restart" (asks for confirmation)
-- "Shutdown" (asks for confirmation)
+## Example commands
 
-### Chat & Knowledge
-- "What time is it?"
-- "Tell me a joke"
-- "Give me a fun fact"
-- "What can you do?"
-- "Inspire me" / "Motivational quote"
-- "Who am I?" (shows your profile)
-- "Calculate 25 * 48"
+- Jarvis, open VS Code
+- Jarvis, open my project in VS Code
+- Find main.py
+- Open YouTube and search for Python tutorials
+- Switch to Chrome
+- Turn down the volume
+- Create a new Python file on my Desktop
+- Explain artificial intelligence
 
-### Search
-- "Search PDF on machine learning"
-- "Find images of Iron Man"
-- "Open Google News"
+Use `confirm` or `cancel` when prompted. File deletion is permanent. Configure app paths and the Antigravity default in `config.json`.
 
----
+## Project layout
 
-## 🧠 Features
+- `main.py` runs the terminal assistant
+- `engine.py` coordinates commands
+- `actions.py` parses commands and launches apps
+- `desktop_control.py` handles Windows controls and file operations
+- `voice_io.py` manages microphone and local speech
+- `knowledge.py` and `neural_voice.py` connect to Gemini
+- `web_ui.py` serves the dashboard
+- `tests/` contains automated tests
 
-| Feature | Browser Only | With Server |
-|---------|-------------|-------------|
-| Chat & Voice | ✅ | ✅ |
-| Open websites | ✅ | ✅ |
-| Time-based greetings | ✅ | ✅ |
-| PDF search | ✅ | ✅ |
-| Image search | ✅ | ✅ |
-| Open native apps (Notepad, VLC...) | ❌ | ✅ |
-| Open folders | ❌ | ✅ |
-| Volume control | ❌ | ✅ |
-| Screenshot | ❌ | ✅ |
-| Lock / Sleep / Shutdown | ❌ | ✅ |
-| Real system info | ❌ | ✅ |
+## Troubleshooting
 
----
+Check microphone permissions and use `--list-mics` to select a device with `--mic INDEX`. Check `--check-apps` if an app is missing. For speech failures, verify audio output, internet access and Gemini quota. Windows may prevent switching to some windows.
 
-## 🔊 JARVIS Voice (Real Tony Stark Style)
+## Tests
 
-JARVIS uses your browser's Text-to-Speech with a deep British male voice.
-
-**Best results:**
-- **Google Chrome** — Highest quality voices
-- **Microsoft Edge** — Excellent with Microsoft David/James voices
-- Chrome/Edge will use voices like: Daniel (UK), Google UK English Male
-
-**Voice Settings** (in Profile panel):
-- Speed: 0.5 → 1.4 (default: 0.9 — slightly slower for JARVIS effect)
-- Pitch: 0.4 → 1.6 (default: 0.8 — deeper voice)
-
----
-
-## 👤 Your Profile
-
-Click **PROFILE** in the top right. Fill in:
-- Name → JARVIS will address you by name
-- Role / Title
-- Location
-- Interests
-
-Your profile is saved automatically between sessions.
-
----
-
-## ⚙️ Time-Based Greetings
-
-JARVIS greets you based on time of day:
-- **5 AM – 12 PM:** "Good morning, [Name]. It is 9:15 AM..."
-- **12 PM – 5 PM:** "Good afternoon, [Name]. The time is..."
-- **5 PM – 9 PM:** "Good evening, [Name]. All systems nominal..."
-- **9 PM – 5 AM:** "Working late tonight? JARVIS is online..."
-
-Scheduled greetings also fire at: 6 AM, 8 AM, 12 PM, 5 PM, 8 PM.
-
----
-
-## 🔒 Security
-
-The local server only accepts connections from **localhost (127.0.0.1)**.
-External network access is blocked. Your data never leaves your machine.
-
----
-
-## 🛠️ Troubleshooting
-
-**"Server Offline" shown:**
-→ Run `START-JARVIS.bat` (Windows) or `node jarvis-server.js`
-→ Click "↺ RECONNECT SERVER" in the Profile panel
-
-**No voice output:**
-→ Use Chrome or Edge
-→ Click anywhere on the page first (browsers require user interaction for audio)
-→ Check your system volume
-
-**App won't open (with server):**
-→ Make sure the app is installed
-→ Try the full app name: "Open Google Chrome" instead of "Open Chrome"
-
-**Screenshot location:**
-→ Windows: Clipboard (paste with CTRL+V)
-→ Mac: ~/Desktop/jarvis-screenshot.png
-→ Linux: ~/Desktop/jarvis-screenshot.png
-
----
-
-## 📞 Requirements
-
-- Node.js 16+ (for local server)
-- Google Chrome or Microsoft Edge (for best voice quality)
-- Windows 10/11, macOS 11+, or Ubuntu 20.04+
-- Internet connection (for web searches and app launches via URL)
-
----
-
-*J.A.R.V.I.S — Just A Rather Very Intelligent System — Mark VII*
-*Engineered for maximum capability. Standing by, Sir.*
+Install pytest and run `python -m pytest -q` in the virtual environment.

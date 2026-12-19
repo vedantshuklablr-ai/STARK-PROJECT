@@ -1,0 +1,11 @@
+# System prerequisites before pip install:
+#   macOS: brew install portaudio
+#   Debian/Ubuntu: sudo apt install portaudio19-dev espeak-ng
+#   Linux clipboard: sudo apt install xclip (or wl-clipboard on Wayland)
+#   Windows: if PyAudio fails, use Python 3.11/3.12 or a prebuilt wheel
+
+SpeechRecognition>=3.10.0
+PyAudio>=0.2.14
+pyttsx3>=2.90
+pyperclip>=1.9.0
+pyobjc>=10.0; sys_platform == "darwin"

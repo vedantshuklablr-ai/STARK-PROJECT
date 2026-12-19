@@ -1,0 +1,67 @@
+{
+  "settings": {
+    "antigravity_default": "app"
+  },
+  "apps": {
+    "steam": {
+      "windows": "\"C:\\Program Files (x86)\\Steam\\steam.exe\"",
+      "macos": "open -a Steam",
+      "linux": "steam"
+    },
+    "browser": {
+      "windows": "\"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe\"",
+      "macos": "open -a Safari",
+      "linux": "xdg-open https://"
+    },
+    "chrome": {
+      "linux": "google-chrome",
+      "windows": "%ProgramFiles%\\Google\\Chrome\\Application\\chrome.exe",
+      "macos": "open -a \"Google Chrome\""
+    },
+    "firefox": {
+      "windows": "\"C:\\Program Files\\Mozilla Firefox\\firefox.exe\"",
+      "macos": "open -a Firefox",
+      "linux": "firefox"
+    },
+    "vscode": {
+      "linux": "code",
+      "windows": "%LOCALAPPDATA%\\Programs\\Microsoft VS Code\\Code.exe",
+      "macos": "open -a \"Visual Studio Code\""
+    },
+    "text editor": {
+      "windows": "notepad.exe",
+      "macos": "open -a TextEdit",
+      "linux": "gedit"
+    },
+    "calculator": {
+      "windows": "calc.exe",
+      "macos": "open -a Calculator",
+      "linux": "gnome-calculator"
+    },
+    "terminal": {
+      "windows": "powershell.exe",
+      "macos": "open -a Terminal",
+      "linux": "x-terminal-emulator"
+    },
+    "spotify": {
+      "windows": "\"%APPDATA%\\Spotify\\Spotify.exe\"",
+      "macos": "open -a Spotify",
+      "linux": "spotify"
+    },
+    "discord": {
+      "windows": "\"%LOCALAPPDATA%\\Discord\\Update.exe\" --processStart Discord.exe",
+      "macos": "open -a Discord",
+      "linux": "discord"
+    },
+    "antigravity": {
+      "linux": "antigravity",
+      "windows": "%LOCALAPPDATA%\\Programs\\Antigravity\\Antigravity.exe",
+      "macos": "open -a Antigravity"
+    },
+    "antigravity-ide": {
+      "linux": "antigravity-ide",
+      "windows": "%LOCALAPPDATA%\\Programs\\Antigravity IDE\\Antigravity IDE.exe",
+      "macos": "open -a \"Antigravity IDE\""
+    }
+  }
+}
